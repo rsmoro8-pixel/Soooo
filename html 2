@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting...</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        .overlay {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        .timer {
+            font-size: 36px;
+            font-weight: bold;
+            color: #0f0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 2px solid #0f0;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- العداد التنازلي في الجانب الأيمن العلوي -->
+    <div class="overlay">
+        <div class="timer" id="timer">10</div>
+    </div>
+
+    <!-- العد التنازلي والتحويل التلقائي -->
+    <script>
+        let seconds = 10;
+        const timerElement = document.getElementById('timer');
+        
+        const countdown = setInterval(() => {
+            seconds--;
+            if (timerElement) {
+                timerElement.textContent = seconds;
+            }
+            
+            if (seconds <= 0) {
+                clearInterval(countdown);
+                window.location.href = "https://youtu.be/eHqOoTxOYqk?si=YIhejiE8LWsFjpgs";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
